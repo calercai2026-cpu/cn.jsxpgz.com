@@ -1,0 +1,21 @@
+{
+  "repo": "..",
+  "port": 8181,
+  "host": "127.0.0.1",
+  "password": "",
+  "python": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "publish": {
+    "mode": "git",
+    "branch": "main",
+    "remote": "origin",
+    "rsyncHost": "",
+    "rsyncUser": "",
+    "rsyncPath": "",
+    "rsyncSshPort": ""
+  },
+  "imageQuality": {
+    "webp": 82,
+    "jpg": 88,
+    "png": 9
+  }
+}
