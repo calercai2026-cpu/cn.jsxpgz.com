@@ -39,7 +39,9 @@ news = _load('news.json')
 pages = _load('pages.json')
 media = _load('media.json')
 
-BASE = site['base_url'].rstrip('/')
+# 发布地址：默认取 site.json 的 base_url，可用环境变量 SITE_BASE_URL 覆盖。
+# 覆盖用于同一套源码构建不同发布目标的产物，例如 GitHub Pages 试水地址。
+BASE = (os.environ.get('SITE_BASE_URL') or site['base_url']).rstrip('/')
 IMAGE_HOST = (site.get('image_base') or '').rstrip('/')
 
 CASE_BY_SLUG = {row['slug']: row for row in cases['items']}
