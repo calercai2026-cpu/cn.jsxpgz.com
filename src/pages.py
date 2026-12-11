@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from lib import (  # noqa: E402
-    BASE, BUILD_DATE, asset, breadcrumb, case_card, clip, esc, faq_block,
+    BASE, BUILD_DATE, abs_url, asset, breadcrumb, case_card, clip, esc, faq_block,
     faq_ld, html_to_text, icon, img_abs, img_tag, jsonld, media, news_card,
     organization_ld, page_head, product_card, root_for, section_head, url,
     website_ld, write, breadcrumb_ld, spec_table, cases, products, news,
@@ -201,7 +201,7 @@ def home():
           {'@context': 'https://schema.org', '@type': 'ItemList',
            'itemListElement': [
                {'@type': 'ListItem', 'position': i + 1, 'name': c['title'],
-                'url': 'https://cn.jsxpgz.com/cases/%s/%s/' % (c['industry'], c['slug'])}
+                'url': abs_url('cases/%s/%s/' % (c['industry'], c['slug']))}
                for i, c in enumerate(cases['items'][:8])]}]
     return shell(root, title, desc, 'index.html', body, ld)
 
