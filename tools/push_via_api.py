@@ -129,6 +129,12 @@ def call_tool(payload, retry_on_conflict=True):
                 payload = dict(payload)
                 payload['sha'] = sha
                 return call_tool(payload, retry_on_conflict=False)
+            # 取不到 SHA 通常说明远端其实没有这个文件（tree 返回的 SHA 可能过期），
+            # 去掉 sha 当作新建再试一次。
+            if 'sha' in payload:
+                payload = dict(payload)
+                payload.pop('sha')
+                return call_tool(payload, retry_on_conflict=False)
             return False, '取 SHA 失败，无法覆盖已存在文件'
 
         error_line = ''
