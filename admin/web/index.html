@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鑫普中文站管理后台</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <strong>鑫普中文站管理后台</strong>
+    <span class="badge">cn.jsxpgz.com</span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab is-active" data-tab="overview">概览</button>
+    <button class="tab" data-tab="content">内容编辑</button>
+    <button class="tab" data-tab="images">图片管理</button>
+    <button class="tab" data-tab="publish">发布</button>
+  </nav>
+  <div class="topbar-actions">
+    <span id="status-chip" class="chip">连接中…</span>
+  </div>
+</header>
+
+<main>
+  <!-- 概览 -->
+  <section class="panel is-active" id="panel-overview">
+    <div class="grid">
+      <div class="card">
+        <h2>仓库状态</h2>
+        <table class="kv" id="status-table"><tbody></tbody></table>
+      </div>
+      <div class="card">
+        <h2>发布方式</h2>
+        <table class="kv" id="publish-table"><tbody></tbody></table>
+        <p class="hint">发布方式在 <code>admin/config.json</code> 的 <code>publish.mode</code> 中切换：
+          <code>git</code> 推送 GitHub Pages，<code>rsync</code> 同步到服务器。</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>本地预览</h2>
+      <p class="hint">预览地址：<a href="/site/" target="_blank">/site/</a>。预览的是当前仓库内容，含未保存的改动。</p>
+      <div class="actions">
+        <button class="btn" id="btn-build">构建站点</button>
+        <button class="btn" id="btn-preview">构建并刷新预览</button>
+      </div>
+      <pre class="log" id="build-log"></pre>
+    </div>
+  </section>
+
+  <!-- 内容编辑 -->
+  <section class="panel" id="panel-content">
+    <div class="grid grid-side">
+      <div class="card">
+        <h2>内容文件</h2>
+        <ul class="file-list" id="file-list"></ul>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2 id="content-title">选择左侧文件</h2>
+          <div class="actions">
+            <button class="btn btn-primary" id="btn-save-content" disabled>保存全部</button>
+          </div>
+        </div>
+        <p class="hint" id="content-hint">保存前会自动备份到 <code>data/backups/</code>，并做结构校验。</p>
+        <div class="filters">
+          <input type="search" id="field-filter" placeholder="筛选字段…" autocomplete="off">
+          <select id="item-select"><option value="">（按条目编辑）</option></select>
+        </div>
+        <div class="fields" id="field-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 图片管理 -->
+  <section class="panel" id="panel-images">
+    <div class="card">
+      <div class="card-head">
+        <h2>图片管理</h2>
+        <div class="actions">
+          <label class="btn btn-primary">
+            上传新图
+            <input type="file" id="upload-input" accept="image/*" multiple hidden>
+          </label>
+        </div>
+      </div>
+      <p class="hint">站点里的图片是真实文件。替换时保持原尺寸与格式，页面布局不变。
+        点击图片即可选择替换文件。</p>
+      <div class="filters">
+        <input type="search" id="image-filter" placeholder="按文件名筛选…" autocomplete="off">
+        <label class="check"><input type="checkbox" id="only-used"> 只看在用的</label>
+        <span class="chip" id="image-count"></span>
+      </div>
+      <div class="image-grid" id="image-grid"></div>
+    </div>
+  </section>
+
+  <!-- 发布 -->
+  <section class="panel" id="panel-publish">
+    <div class="card">
+      <h2>待发布改动</h2>
+      <table class="kv" id="diff-table"><tbody></tbody></table>
+      <div class="actions">
+        <input type="text" id="commit-message" placeholder="提交说明（可选）" class="commit-input">
+        <button class="btn btn-primary" id="btn-publish">发布上线</button>
+      </div>
+      <pre class="log" id="publish-log"></pre>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
