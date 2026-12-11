@@ -1,0 +1,62 @@
+{
+ "base_url": "https://cn.jsxpgz.com",
+ "custom_domain": "cn.jsxpgz.com",
+ "image_base": "",
+ "name": "江苏鑫普干燥工程科技有限公司",
+ "short_name": "鑫普干燥",
+ "cn_name": "江苏鑫普干燥工程科技有限公司",
+ "en_site": "https://jsxpgz.com/",
+ "meta_keywords": "喷雾干燥机,离心喷雾干燥机,闪蒸干燥机,回转焙烧炉,干燥设备厂家,锂电池材料干燥,磷酸铁锂喷雾干燥机,闭路循环干燥系统",
+ "tagline": "工业干燥与焙烧装备解决方案提供商",
+ "description": "江苏鑫普干燥工程科技有限公司是集干燥及焙烧设备设计、制造、研发、服务为一体的综合性企业，提供喷雾干燥机、旋转闪蒸干燥机、回转焙烧炉、闭路循环干燥系统，服务锂电材料、催化剂、氟化工与环保行业。",
+ "certifications": [
+  "高新技术企业",
+  "A2 级压力容器制造许可证",
+  "美国 ASME 认证",
+  "ISO 9001 质量管理体系",
+  "ISO 14001 环境管理体系",
+  "ISO 45001 职业健康安全管理体系"
+ ],
+ "contact": {
+  "phone_display": "13337886008",
+  "phone_href": "+8613337886008",
+  "person": "汪经理",
+  "emails": [
+   "sales@jsxpdrying.com",
+   "caler.cai@jsxpdrying.com"
+  ],
+  "sales_email": "sales@jsxpdrying.com",
+  "office": "江苏省常州市武进区步步高广场 2 幢 20 楼",
+  "factory": "苏皖经济合作区郎溪工业园（安徽）",
+  "office_map": "https://www.google.com/maps/search/?api=1&query=Bubugao+Plaza+Wujin+District+Changzhou",
+  "factory_map": "https://www.google.com/maps/search/?api=1&query=Langxi+Industrial+Park+Anhui",
+  "icp": "苏ICP备2023017035号-2",
+  "icp_domain": "www.jsxpdrying.com",
+  "icp_note": "本站为江苏鑫普干燥工程科技有限公司中文内容站，主站 www.jsxpdrying.com 已完成 ICP 备案（苏ICP备2023017035号-2）；本站域名 cn.jsxpgz.com 备案申请中。",
+  "qr_image": "assets/img/脱电解液回转干燥/脱电解液回转干燥_07.webp"
+ },
+ "hero": {
+  "image": "assets/img/磷酸铁锂喷雾干燥机组/磷酸铁锂喷雾干燥机组_02.webp",
+  "alt": "立式不锈钢锥形喷雾干燥塔总成与钢架直爬梯",
+  "slides": [
+   {
+    "image": "assets/img/磷酸铁锂喷雾干燥机组/磷酸铁锂喷雾干燥机组_02.webp",
+    "title": "喷雾干燥 · 闪蒸干燥 · 回转焙烧",
+    "caption": "面向锂电正极材料、催化剂与环保物料的成套装备。",
+    "alt": "立式不锈钢锥形喷雾干燥塔总成与钢架直爬梯"
+   },
+   {
+    "image": "assets/img/脱电解液回转干燥/脱电解液回转干燥_04.webp",
+    "title": "电池回收干燥与热解",
+    "caption": "脱电解液回转干燥与热解炉成套方案。",
+    "alt": "回转窑窑头端耐火内衬、黄色护罩与燃烧器接管"
+   },
+   {
+    "image": "assets/img/废盐资源化回转窑/废盐资源化回转窑_03.webp",
+    "title": "废盐资源化回转窑",
+    "caption": "连续式回转气氛炉处理高含盐固废。",
+    "alt": "卧式圆筒设备安装于户外混凝土基础，两端带黄色护罩"
+   }
+  ]
+ }
+}
