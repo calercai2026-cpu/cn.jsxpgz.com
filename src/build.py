@@ -20,6 +20,29 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+
+def _parse_args():
+    """先解析发布地址，再导入 lib —— lib 在导入时读取该地址。
+
+    用法：
+        python src/build.py                                  # 默认 cn.jsxpgz.com
+        python src/build.py --base-url https://<user>.github.io/cn.jsxpgz.com
+    """
+    import argparse
+
+    parser = argparse.ArgumentParser(description='构建鑫普中文站')
+    parser.add_argument('--base-url', default='',
+                        help='发布地址，默认取 src/content/site.json 的 base_url')
+    parser.add_argument('--no-cname', action='store_true',
+                        help='不生成 CNAME 文件（试水地址用）')
+    args = parser.parse_args()
+    if args.base_url:
+        os.environ['SITE_BASE_URL'] = args.base_url.strip().rstrip('/')
+    return args
+
+
+ARGS = _parse_args()
+
 import pages  # noqa: E402
 import pages_content  # noqa: E402
 from lib import (  # noqa: E402
@@ -151,8 +174,15 @@ def main():
     pages_content.llms_txt()
     pages_content.llms_full_txt()
     write('.nojekyll', '')
-    if site.get('custom_domain'):
+    # CNAME 只在发布目标就是自有域名时才写：写进 GitHub 会让 Pages 去认领
+    # cn.jsxpgz.com，域名实际指向自有服务器时会造成两处冲突。
+    base_host = BASE.split('/')[2] if '://' in BASE else ''
+    if (site.get('custom_domain') and base_host == site['custom_domain']
+            and not ARGS.no_cname):
         write('CNAME', site['custom_domain'] + '\n')
+    else:
+        print('不生成 CNAME（发布地址 %s 不是自有域名 %s）'
+              % (base_host or BASE, site.get('custom_domain')))
 
     manifest = build_manifest()
     print('资源清单：%d 个文件，%.1f MB' % (manifest['count'], manifest['total_bytes'] / 1048576))
