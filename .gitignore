@@ -1,11 +1,6 @@
-# 后台依赖与运行数据
+# 后台依赖与运行数据（全部为运行时状态，不入库）
 admin/node_modules/
-admin/data/preview/
-admin/data/uploads/
-admin/data/backups/
-admin/data/server.log
-admin/data/server.err
-admin/data/*.pid
+admin/data/
 
 # 截图与临时产物
 .shots/
