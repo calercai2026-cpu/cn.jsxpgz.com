@@ -56,6 +56,27 @@ cd admin; npm.cmd install; npm.cmd start
 
 管理后台提供：文章与资讯增删改、产品参数表编辑、图集选图与 alt 维护、图片上传替换、发布预览。写操作会落到 `src/content/` 与 `docs/assets/img/`，再由 `src/build.py` 重新生成 `docs/`。
 
+## 推送通道说明（GitHub）
+
+当前 GitHub 连接的权限边界，决定了同步方式：
+
+- `create_or_update_file`（Contents 写）可用，但 **content 参数只接受文本**：连接器内部自己做 base64 编码，传 base64 会被二次编码存成文本，传二进制原文会被 UTF-8 重编码破坏。`tools/probe_binary.py` 用实测确认了这一点（对比远端 blob 字节数）。
+- `push_files`（Git Data API）返回 403：GitHub 限制 App 必须有 Administration 写权限才能调用 Git Data API。
+- `.github/workflows/` 下的文件返回 403：GitHub 禁止 App 通过 Contents API 改工作流文件。
+- 因此**图片与字体（322 个文件）只能走 `git push`**；文本文件可用 `tools/push_via_api.py` 逐个推送。
+
+配套工具：
+
+| 工具 | 用途 |
+| --- | --- |
+| `tools/push_via_api.py` | 逐文件把文本文件同步到远端（带限流退避与 409 回退） |
+| `tools/verify_remote.py` | 用 blob SHA 逐文件比对远端与本地，列出缺失与不一致 |
+| `tools/scan_push_types.py` | 统计本地文本 / 二进制分布，并列出远端现状 |
+| `tools/probe_binary.py` | 实测连接器对二进制内容的存储行为 |
+| `tools/remote_delete.py` | 删除远端指定文件（清理试水残留） |
+
+`git push` 的凭据走环境变量：仓库内已配置 `credential.helper`，从 `GITHUB_TOKEN` 环境变量取令牌，不写盘、不进命令行。
+
 ## 发布方式
 
 **GitHub Pages（试水）**：`docs/` 已入库且使用相对路径，可直接用 "Deploy from a branch"（`main` / `docs`）发布，无需构建流水线。`.github/workflows/pages.yml` 是可选的 CI 发布方案；当前 GitHub App 权限不含工作流文件写入，该文件需由仓库管理员在网页端添加，或改用分支发布。
