@@ -31,41 +31,72 @@ Start-Process -FilePath 'C:\Program Files\nodejs\node.exe' -ArgumentList 'src/se
 
 ## 二、GitHub Pages（试水）
 
-### 1. 建仓库
+### 0. 两套发布地址
 
-在 GitHub 上新建一个仓库，名字建议 `cn.jsxpgz.com`，**不要**勾选 README / .gitignore / License
-（本地已经有内容），仓库可以设为 Public（Pages 免费版要求公开）。
+同一套源码可以构建出两种产物，靠 `build.py` 的 `--base-url` 切换：
 
-### 2. 连远程并推送
+| 产物 | 构建命令 | canonical / sitemap | CNAME |
+| --- | --- | --- | --- |
+| 正式站（自有服务器） | `python src/build.py` | `https://cn.jsxpgz.com/...` | 生成 |
+| 试水站（GitHub Pages） | `python src/build.py --base-url https://calercai2026-cpu.github.io/cn.jsxpgz.com` | 指向试水地址 | 不生成 |
+
+不生成 CNAME 的原因：CNAME 是 GitHub Pages 用来认领域名的文件，而 `cn.jsxpgz.com`
+最终要指向自有服务器。试水产物里带上它会让 Pages 去认领一个不指向自己的域名。
+
+仓库里的 `docs/` 是**正式站产物**（部署到服务器时直接 rsync 这份）。
+Pages 的发布内容由 Actions 在 CI 里重新构建，用的是试水地址。
+
+### 1. 仓库
+
+远程仓库已建好：<https://github.com/calercai2026-cpu/cn.jsxpgz.com>（公开仓库，Pages 免费版要求公开）。
+
+### 2. 推送
 
 ```powershell
 cd 'D:/minimax code/xinpu-cn-site'
-git remote add origin https://github.com/<你的账号>/cn.jsxpgz.com.git
 git push -u origin main
 ```
 
-推送需要凭据。两种方式任选：
-- 用 GitHub Desktop / IDE 里的账号登录后推送
-- 或配置凭据管理器后用命令行推送
+推送需要凭据。仓库的 `.git/config` 已配好 `credential.helper`，从环境变量 `GITHUB_TOKEN`
+取令牌，不写盘、不进命令行：
+
+```powershell
+$env:GITHUB_TOKEN = '<你的令牌>'
+git push -u origin main
+```
+
+令牌用 GitHub 细粒度（fine-grained）令牌，只授这一个仓库的权限：
+
+| 仓库权限 | 权限 | 用途 |
+| --- | --- | --- |
+| Contents | Read and write | 推送代码与图片 |
+| Workflows | Read and write | 推送 `.github/workflows/pages.yml`（App 推送会被 403 拦下，只有令牌能推） |
+
+> 当前的 GitHub 连接（App）推不了二进制文件：`create_or_update_file` 的 content 参数
+> 只接受文本，图片与字体必须走 `git push`。校验方式见 `tools/probe_binary.py`。
 
 ### 3. 打开 Pages
 
 仓库 → Settings → Pages → Source 选 **GitHub Actions**。
-第一次推送后 1–3 分钟会出 `https://<账号>.github.io/cn.jsxpgz.com/`。
+第一次推送后 1–3 分钟会出 `https://calercai2026-cpu.github.io/cn.jsxpgz.com/`。
 
-### 4. 绑定 cn.jsxpgz.com
+### 4. 绑定 cn.jsxpgz.com（等决定正式托管方式后再做）
+
+如果最终让 GitHub Pages 托管这个域名：
 
 1. 域名服务商处加一条 **CNAME** 记录：
 
    | 主机记录 | 记录类型 | 线路 | 记录值 |
    | --- | --- | --- | --- |
-   | cn | CNAME | 默认 | `<你的账号>.github.io` |
+   | cn | CNAME | 默认 | `calercai2026-cpu.github.io` |
 
-2. 仓库 Settings → Pages → Custom domain 填 `cn.jsxpgz.com`，保存。
-   保存后勾选 "Enforce HTTPS"。
-3. `docs/CNAME` 文件里已经写了 `cn.jsxpgz.com`，构建时自动带上。
+2. 仓库 Settings → Pages → Custom domain 填 `cn.jsxpgz.com`，保存后勾选 "Enforce HTTPS"。
+3. 构建时用正式地址：`python src/build.py`，CNAME 文件会自动带上。
 
-DNS 生效通常 10 分钟到 24 小时。生效后老站 `www.xpdrying.com` **不做 301**，
+如果最终托管在自己的服务器（当前计划），**不要**在 Pages 里绑定这个域名，
+DNS 指向自有服务器即可，Pages 保留试水用途。
+
+DNS 生效通常 10 分钟到 24 小时。老站 `www.jsxpdrying.com` **不做 301**，
 两个站并行跑一段时间再决定。
 
 ---
@@ -91,6 +122,9 @@ DNS 生效通常 10 分钟到 24 小时。生效后老站 `www.xpdrying.com` **�
 ```
 
 然后在后台点"发布"，会执行 `rsync -az --delete docs/ deploy@服务器:/var/www/cn.jsxpgz.com/`。
+
+> 后台服务进程本身也要能拿到推送凭据：启动后台的那个 shell 里要有 `GITHUB_TOKEN`
+> 环境变量（或改用系统的凭据管理器）。令牌只存在进程环境里，不写进仓库。
 
 ### 2. 手工 rsync
 
