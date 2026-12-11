@@ -95,6 +95,20 @@ def call_tool(payload, retry_on_conflict=True):
     409 表示传入的 SHA 与远端不符（文件已被上一轮改过），此时取一次真实 SHA 重试。
     403（App 无工作流文件写权限）不重试。
     """
+    # 写文件前现取一次远端真实 SHA：get_repository_tree 返回的 SHA 可能过期。
+    sha, state = fetch_blob_sha(payload['owner'], payload['repo'],
+                                 payload['path'], payload['branch'])
+    if state == 'error':
+        time.sleep(3)
+        sha, state = fetch_blob_sha(payload['owner'], payload['repo'],
+                                    payload['path'], payload['branch'])
+    if sha:
+        payload = dict(payload)
+        payload['sha'] = sha
+    else:
+        payload = dict(payload)
+        payload.pop('sha', None)
+
     args_path = os.path.join(ROOT, 'admin', 'data', 'push-args.json')
     os.makedirs(os.path.dirname(args_path), exist_ok=True)
     # 并发写同一个临时文件会互相覆盖，改用独立临时文件
@@ -123,19 +137,16 @@ def call_tool(payload, retry_on_conflict=True):
         if ('409' in text or 'already exists' in text.lower()
                 or 'must provide the current file' in text.lower()) \
                 and retry_on_conflict:
-            sha = fetch_blob_sha(payload['owner'], payload['repo'], payload['path'],
-                                 payload['branch'])
+            sha, _state = fetch_blob_sha(payload['owner'], payload['repo'],
+                                         payload['path'], payload['branch'])
+            payload = dict(payload)
             if sha:
-                payload = dict(payload)
                 payload['sha'] = sha
-                return call_tool(payload, retry_on_conflict=False)
-            # 取不到 SHA 通常说明远端其实没有这个文件（tree 返回的 SHA 可能过期），
-            # 去掉 sha 当作新建再试一次。
-            if 'sha' in payload:
-                payload = dict(payload)
-                payload.pop('sha')
-                return call_tool(payload, retry_on_conflict=False)
-            return False, '取 SHA 失败，无法覆盖已存在文件'
+            else:
+                # 取不到 SHA 通常说明远端其实没有这个文件（tree 返回的 SHA 可能过期），
+                # 去掉 sha 当作新建再试一次。
+                payload.pop('sha', None)
+            return call_tool(payload, retry_on_conflict=False)
 
         error_line = ''
         for line in text.splitlines():
@@ -151,7 +162,12 @@ def call_tool(payload, retry_on_conflict=True):
 
 
 def fetch_blob_sha(owner, repo, path, branch):
-    """取单个文件的 blob SHA，用于覆盖已存在文件。"""
+    """取单个文件的 blob SHA。返回 (sha, 状态)。
+
+    状态：ok=取到了；missing=远端没有这个文件；error=调用本身失败（限流等）。
+    注意：get_repository_tree 返回的 SHA 可能过期，不能直接拿来覆盖，
+    所以写文件前一律现取一次真实 SHA。
+    """
     tool = 'connector__github__get_file_contents'
     handle, temp_path = tempfile.mkstemp(suffix='.json',
                                          dir=os.path.join(ROOT, 'admin', 'data'))
@@ -163,21 +179,23 @@ def fetch_blob_sha(owner, repo, path, branch):
                                                 '--args-file', temp_path],
                                 cwd=ROOT, capture_output=True, text=True,
                                 encoding='utf-8', errors='replace')
+        text = (result.stdout or '') + (result.stderr or '')
         if result.returncode != 0:
-            text = (result.stdout or '') + (result.stderr or '')
-            if 'rate limited' in text.lower():
-                time.sleep(2)
+            if 'rate limited' in text.lower() or '429' in text:
+                time.sleep(3)
                 return fetch_blob_sha(owner, repo, path, branch)
-            return None
+            if 'does not point to a file' in text or 'does not exist' in text:
+                return None, 'missing'
+            return None, 'error'
         raw = result.stdout or ''
         # 输出形如 [{"type":"text","text":"successfully downloaded text file (SHA: xxx)"}]
         match = re.search(r'SHA:\s*([0-9a-f]{40})', raw)
         if match:
-            return match.group(1)
+            return match.group(1), 'ok'
         data = extract_json(raw)
         if isinstance(data, dict) and data.get('sha'):
-            return data['sha']
-        return None
+            return data['sha'], 'ok'
+        return None, 'error'
     finally:
         try:
             os.unlink(temp_path)
@@ -254,6 +272,7 @@ def main():
         }
         sha = existing.get(payload['path'])
         if sha:
+            # tree 返回的 SHA 可能过期，这里只当作提示；真正写入前会现取一次
             payload['sha'] = sha
         todo.append(payload)
 
