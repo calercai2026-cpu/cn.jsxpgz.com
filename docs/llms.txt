@@ -1,0 +1,56 @@
+# 鑫普干燥
+
+> 江苏鑫普干燥工程科技有限公司。江苏鑫普干燥工程科技有限公司是集干燥及焙烧设备设计、制造、研发、服务为一体的综合性企业，提供喷雾干燥机、旋转闪蒸干燥机、回转焙烧炉、闭路循环干燥系统，服务锂电材料、催化剂、氟化工与环保行业。
+
+## 核心页面
+
+- [工程案例总览](https://cn.jsxpgz.com/cases/)：按物料与行业组织的干燥焙烧方案
+- [锂电材料行业](https://cn.jsxpgz.com/cases/lithium-battery/)：磷酸铁锂、磷酸锰铁锂、碳酸锂等正极材料，以及负极材料与电池回收物料的干燥焙烧装备。
+- [催化剂行业](https://cn.jsxpgz.com/cases/catalyst/)：分子筛催化剂的闪蒸干燥与回转窑焙烧生产线，加氢催化剂的喷雾干燥与回转窑生产线。
+- [氟化工行业](https://cn.jsxpgz.com/cases/fluorochemical/)：PVDF 等含氟高分子材料对设备材质与防爆有特殊要求，配套专用闪蒸干燥装备。
+- [环保行业](https://cn.jsxpgz.com/cases/environmental/)：工业污泥的桨叶与圆盘烘干、油泥热脱附回转窑、废盐资源化回转窑等固废处理装备。
+
+## 物料案例页
+
+- [磷酸铁锂](https://cn.jsxpgz.com/cases/lithium-battery/lfp-spray-drying/)：高速离心雾化把浆料撕裂成极细雾滴，与热风并流接触数秒内完成脱水，颗粒球形度高、流动性好，可满足磷酸铁锂对粒度与压实密度的要求。
+- [碳酸锂](https://cn.jsxpgz.com/cases/lithium-battery/lithium-carbonate-kiln/)：回转窑由炉筒、加热系统、保温系统与控制系统组成，物料在倾斜的炉筒内边焙烧边前移，停留时间通过倾角、转速与内部构件灵活控制。
+- [电池回收脱电解液](https://cn.jsxpgz.com/cases/lithium-battery/electrolyte-removal-drying/)：电池回收中电解液的脱除采用低温工艺，先把易燃易爆的电解液在低温下脱除，再进入热解环节，可以显著降低燃爆风险与尾气处理难度。
+- [电池回收热解](https://cn.jsxpgz.com/cases/lithium-battery/battery-recovery-pyrolysis/)：热解炉在密闭或惰性气氛下加热极片与黑粉，使有机物裂解为可燃气与炭黑，金属集流体与正极金属则回收再利用。
+- [分子筛催化剂](https://cn.jsxpgz.com/cases/catalyst/molecular-sieve-flash-kiln/)：旋转闪蒸干燥把膏状前驱体在搅拌桨的剪切下分散粉碎并与热风充分换热脱水，脱水后的干料再进入回转窑完成焙烧与活化。
+- [加氢催化剂](https://cn.jsxpgz.com/cases/catalyst/hydrotreating-catalyst-line/)：离心雾化把浆料分散成球形液滴，干燥后得到粒径均匀、流动性好的球形颗粒，再经回转窑焙烧形成成品催化剂。
+- [PVDF](https://cn.jsxpgz.com/cases/fluorochemical/pvdf-flash-dryer/)：PVDF 树脂属含氟高分子，干燥过程需兼顾燃爆风险与金属杂质引入，采用旋转闪蒸干燥并配置氮气保护与负压密闭操作。
+- [工业污泥](https://cn.jsxpgz.com/cases/environmental/sludge-dryer/)：桨叶与圆盘的多层刮板不断翻动物料，使其与热风充分接触换热，脱水与破碎同步完成，避免污泥在设备内壁结块。
+- [油泥](https://cn.jsxpgz.com/cases/environmental/oil-sludge-pyrolysis/)：油泥在回转窑内受热，残留油品汽化后被冷凝回收，固体组分继续脱水并降温，尾气经净化后排放或送燃烧单元。
+- [废盐资源化](https://cn.jsxpgz.com/cases/environmental/waste-salt-kiln/)：连续式回转气氛炉的工作方式与回转窑一致，通过特殊密封结构与氧含量监测，在受控气氛下处理含盐固废，避免重金属与盐分的二次污染。
+
+## 产品中心
+
+- [喷雾干燥设备](https://cn.jsxpgz.com/products/spray-drying/)：高速离心喷雾与压力式喷雾两大系列，覆盖从实验室机型到 18 米级超大型并流塔。
+- [闪蒸干燥设备](https://cn.jsxpgz.com/products/flash-drying/)：旋转闪蒸干燥机，适用于膏状、滤饼状与块状物料的连续脱水。
+- [回转窑与焙烧设备](https://cn.jsxpgz.com/products/calcination/)：连续式回转焙烧炉、网带窑、箱式焙烧炉与连续式回转气氛炉。
+- [闭路循环干燥设备](https://cn.jsxpgz.com/products/closed-loop/)：闭路循环喷雾、闪蒸、流化床与回转窑干燥系统，溶剂冷凝后循环使用。
+- [特种与配套设备](https://cn.jsxpgz.com/products/special-equipment/)：桨叶干燥机、圆盘干燥机、布袋除尘器、热风炉与辅助设备。
+
+## 技术资讯
+
+- [Φ18m 锂电材料喷雾干燥塔，单塔可承载 13 万吨单线产能](https://cn.jsxpgz.com/news/lfp-tower-18m/)：Φ18 米锂电材料喷雾干燥塔，塔体直筒内径 18 米，配套高速离心雾化，按黑粉折算单线年产能可达 13 万吨。2026 年已交付 3 套并稳定投产。
+- [从"拼规模"到"拼技术"：大型喷雾干燥塔，助力高压实磷酸铁锂造粒升级](https://cn.jsxpgz.com/news/scale-to-process/)：喷雾干燥塔在磷酸铁锂产线里的角色已经从配套设备变成产能规划的核心项，塔径放大后真正的难点也换了地方。
+- [万华的磷酸铁干燥焙烧线发货](https://cn.jsxpgz.com/news/wanhua-phosphate-line/)：万华化学定制的 24 万吨磷酸铁干燥焙烧线完成发货交付。
+- [科研装备｜鑫普干燥与吉林大学材料科学与工程学院开展科研装备合作](https://cn.jsxpgz.com/news/jilin-university-rd/)：2026 年 6 月，鑫普干燥与吉林大学材料科学与工程学院开展科研装备合作，配套"鑫普"LPG-25 离心喷雾干燥系统。
+- [磷酸铁锂干燥为什么从多台小塔走向单台 16 米、18 米大直径塔](https://cn.jsxpgz.com/news/lfp-tower-16m-18m/)：单线产能的提升把喷雾干燥塔推到了十几米直径的尺度，瓶颈从雾化器转移到了热风分配、防粘壁与收料设计。
+- [干燥设备选型：先算清产能口径，再谈设备大小](https://cn.jsxpgz.com/news/capacity-calculation/)：选型的正确顺序是先确认物料与成品要求，再确定产能口径，最后才是设备规格。这个顺序颠倒，后面所有参数都要返工。
+- [含易燃易爆组分的物料，为什么要用闭路循环干燥](https://cn.jsxpgz.com/news/closed-loop-safety/)：当物料含有易燃易爆组分或需要回收溶剂时，开放式的干燥系统会把风险和成本同时放大。
+
+## 公司信息
+
+- [公司简介](https://cn.jsxpgz.com/about/)：集干燥及焙烧设备设计、制造、研发、服务为一体的综合性企业，以喷雾干燥、旋转闪蒸干燥与回转焙烧三大装备为基础，为新能源材料、催化剂、环保与氟化工行业提供整体解决方案。
+- [荣誉资质](https://cn.jsxpgz.com/about/honors/)：高新技术企业，持有 A2 级压力容器制造许可证，通过美国 ASME 认证，并建立 ISO 9001、ISO 14001 与 ISO 45001 三套管理体系。
+- [发展历程](https://cn.jsxpgz.com/about/history/)：从干燥设备事业部到独立的专业化公司，聚焦干燥与焙烧装备的制造与工程交付。
+- [联系我们](https://cn.jsxpgz.com/contact/)：提供物料的含固量、目标粒径与产量，我们可以先做来料试验，再给出设备配置与工艺建议。
+
+## 联系方式
+
+- 电话：13337886008
+- 邮箱：sales@jsxpdrying.com
+- 销售办公室：江苏省常州市武进区步步高广场 2 幢 20 楼
+- 生产基地：苏皖经济合作区郎溪工业园（安徽）
